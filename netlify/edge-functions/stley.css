@@ -1,0 +1,217 @@
+/* --- ASTHERIA MC: DESIGN COMPLETO PRO --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+
+:root {
+    --neon-purple: #bc13fe;
+    --dark-purple: #5a189a;
+    --bg-deep: #0a0810;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(188, 19, 254, 0.2);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+    background-color: var(--bg-deep) !important;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Sfondo con profondità */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #0a0810 100%);
+    z-index: -1;
+}
+
+/* --- NAVBAR A PILLOLA --- */
+.astheria-header {
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-wrapper {
+    background: rgba(20, 15, 30, 0.7);
+    backdrop-filter: blur(15px);
+    padding: 10px 30px;
+    border-radius: 100px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-btn {
+    text-decoration: none !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+    padding: 10px 18px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+}
+
+.nav-btn i { color: var(--neon-purple); font-size: 16px; }
+
+.nav-btn:hover {
+    color: #fff !important;
+    background: rgba(188, 19, 254, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Pulsante Store Neon */
+.store-glow {
+    background: var(--dark-purple) !important;
+    color: #fff !important;
+    box-shadow: 0 0 20px rgba(90, 24, 154, 0.6);
+    animation: pulse-neon 2s infinite ease-in-out;
+}
+
+.store-glow:hover {
+    background: var(--neon-purple) !important;
+    box-shadow: 0 0 30px rgba(188, 19, 254, 0.8);
+    transform: scale(1.05) translateY(-2px);
+}
+
+@keyframes pulse-neon {
+    0%, 100% { box-shadow: 0 0 15px rgba(90, 24, 154, 0.6); }
+    50% { box-shadow: 0 0 25px rgba(188, 19, 254, 0.9); }
+}
+
+/* --- HOME PAGE CONTENT --- */
+.container-home {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.neon-title {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    text-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--dark-purple);
+    margin: 20px 0;
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    border-color: var(--neon-purple);
+    transform: translateY(-10px);
+    box-shadow: 0 15px 45px rgba(188, 19, 254, 0.15);
+}
+
+.ip-copy {
+    background: rgba(188, 19, 254, 0.05);
+    border: 1px dashed var(--neon-purple);
+    padding: 15px 40px;
+    border-radius: 100px;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+.ip-copy:hover {
+    background: var(--neon-purple);
+    color: white;
+    transform: scale(1.05);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 60px 0;
+}
+
+/* --- ASTHERIA MC: STAFF PAGE --- */
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.staff-card {
+    padding: 30px !important;
+    text-align: center;
+    border-bottom: 3px solid rgba(188, 19, 254, 0.3) !important;
+}
+
+.staff-head {
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(188, 19, 254, 0.5));
+    transition: var(--transition);
+}
+
+.staff-card:hover .staff-head {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 20px var(--neon-purple));
+}
+
+/* Badge e Titoli Gradi */
+.rank-title {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-align: left;
+    border-left: 4px solid var(--neon-purple);
+    padding-left: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.badge.admin {
+    background: linear-gradient(45deg, #ff4d4d, #b30000);
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+}
+
+.badge.moderator {
+    background: linear-gradient(45deg, #4da6ff, #0066cc);
+    box-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+}
+
+.staff-card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.3rem;
+    color: #fff;
+}
